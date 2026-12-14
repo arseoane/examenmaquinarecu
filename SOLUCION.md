@@ -38,4 +38,23 @@ class Botonera {
 ```
 
 ## Resultado de tests
-![img.png](img.png)
+![img_1.png](img_1.png)
+
+## Diagrama de estados con transiciones
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+
+    Idle --> MovingUP: nivel_0
+    MovingUP --> Idle: nivel_0
+
+    Idle --> MovingDOWN: nivel_1
+    MovingDOWN --> Idle: nivel_1
+
+    Idle --> Error: fallo
+    MovingUP --> Error: fallo
+    MovingDOWN --> Error: fallo
+    Error --> Error: fallo
+
+
+```
