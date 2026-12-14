@@ -20,8 +20,14 @@ class Botonera {
                 }
             }
             Estados.Error -> println("Error")
-            Estados.MovingUP -> println("El ascensor llegó a Av. G. Barbón")
-            Estados.MovingDOWN -> println("El ascensor ya está en movimiento")
+            Estados.MovingUP -> {
+                println("Subiendo...")
+                estado_acual = Estados.Idle(1)
+            }
+            Estados.MovingDOWN -> {
+                println("Bajando...")
+                estado_acual = Estados.Idle(0)
+            }
         }
     }
 
@@ -42,8 +48,14 @@ class Botonera {
                 }
             }
             Estados.Error -> println("Error")
-            Estados.MovingDOWN -> println("El ascensor llegó a Plaza de Compostela")
-            Estados.MovingUP -> println("El ascensor ya está en movimiento")
+            Estados.MovingUP -> {
+                println("Subiendo...")
+                estado_acual = Estados.Idle(1)
+            }
+            Estados.MovingDOWN -> {
+                println("Bajando...")
+                estado_acual = Estados.Idle(0)
+            }
         }
     }
 }
