@@ -10,7 +10,7 @@ class Botonera {
                     println("El ascensor ya está en Av. G. Barbón")
                 }
                 else if (estados.nivel == 1) {
-                    estado_acual = Estados.MovingUP
+                    estado_acual = Estados.MovingDOWN
                 }
                 else if (estados.nivel == 2) {
                     println("El ascensor ya está en movimiento")
@@ -32,7 +32,7 @@ class Botonera {
                     println("El ascensor ya está en Plaza de Compostela")
                 }
                 else if (estados.nivel == 0) {
-                    estado_acual = Estados.MovingDOWN
+                    estado_acual = Estados.MovingUP
                 }
                 else if (estados.nivel == 2) {
                     println("El ascensor ya está en movimiento")
