@@ -1,14 +1,22 @@
 package org.danielcastelao.dam
 
+import org.danielcastelao.dam.Estados.*
+
 class Botonera {
     fun nivel_0(estados: Estados) {
         when(estados) {
-            Estados.Idle -> {
-                if(nivel_actual == 0) {
-                    println("Ya estás en Av. G. Barbón")
+            is Idle -> {
+                if (estados.nivel == 0) {
+                    println("El ascensor ya está en Av. G. Barbón")
                 }
-                else if (nivel_actual == 1) {
-                    estado_acual = Estados.MovingDOWN
+                else if (estados.nivel == 1) {
+                    estado_acual = Estados.MovingUP
+                }
+                else if (estados.nivel == 2) {
+                    println("El ascensor ya está en movimiento")
+                }
+                else{
+                    println("Error")
                 }
             }
             Estados.Error -> println("Error")
@@ -19,17 +27,23 @@ class Botonera {
 
     fun nivel_1(estados: Estados) {
         when(estados) {
-            Estados.Idle -> {
-                if(nivel_actual == 1) {
-                    println("Ya estás en Plaza de Compostela")
+            is Idle -> {
+                if (estados.nivel == 1) {
+                    println("El ascensor ya está en Plaza de Compostela")
                 }
-                else if (nivel_actual == 0) {
-                    estado_acual = Estados.MovingUP
+                else if (estados.nivel == 0) {
+                    estado_acual = Estados.MovingDOWN
+                }
+                else if (estados.nivel == 2) {
+                    println("El ascensor ya está en movimiento")
+                }
+                else{
+                    println("Error")
                 }
             }
             Estados.Error -> println("Error")
-            Estados.MovingUP -> println("El ascensor ya está en movimiento")
             Estados.MovingDOWN -> println("El ascensor llegó a Plaza de Compostela")
+            Estados.MovingUP -> println("El ascensor ya está en movimiento")
         }
     }
 }

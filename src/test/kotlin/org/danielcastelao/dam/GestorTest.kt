@@ -7,13 +7,13 @@ import kotlin.test.assertEquals
 class GestorTest {
     @AfterTest
     fun restaurarEstado() {
-        estado_acual = Estados.Idle
+        estado_acual = Estados.Idle(0)
         nivel_actual = 0
     }
 
     @Test
     fun `gestor reinicia el nivel cuando el estado es Idle`() {
-        estado_acual = Estados.Idle
+        estado_acual = Estados.Idle(0)
         nivel_actual = 5
 
         assertEquals(0, gestor())
